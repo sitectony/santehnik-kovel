@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="uk">
 <head>
+<!-- Google tag (GTM container) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WLWK9K87"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сантехнік Ковель — ремонт і монтаж водопроводу та каналізації</title>
@@ -318,5 +325,25 @@ footer small{display:block;margin-top:28px;color:#8fa0a8}
   <a class="b3" href="https://t.me/+380951566016">Telegram</a>
 </nav>
 
+<script>
+/* Contact click tracking. Paste the Google Ads send_to value (AW-XXXX/label) below when ready. */
+(function(){
+  var ADS_SEND_TO = '';
+  function method(h){
+    if(h.indexOf('tel:')===0) return 'phone';
+    if(h.indexOf('viber:')===0) return 'viber';
+    if(h.indexOf('t.me/')>-1) return 'telegram';
+    return null;
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if(!a) return;
+    var m = method(a.getAttribute('href'));
+    if(!m) return;
+    window.dataLayer.push({event:'contact_click', contact_method:m});
+    if(ADS_SEND_TO) gtag('event','conversion',{send_to:ADS_SEND_TO});
+  });
+})();
+</script>
 </body>
 </html>
